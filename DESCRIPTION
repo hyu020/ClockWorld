@@ -1,17 +1,18 @@
 Package: ClockWorld
 Type: Package
 Title: Audited Scoring for Clock.World DNA Methylation Age Models
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: person("XZH", role = c("aut", "cre"), email = "noreply@users.noreply.github.com")
-Description: Scores the frozen Clock.World Parent V4 and three-to-twelve-CpG
+Description: Scores frozen Clock.World V5 and archived V4 Parent and sparse
     Lite candidate models from CpG-by-sample beta matrices. Structural probe
-    coverage, input validation, model provenance, and explicit failure states
-    are returned with every prediction. The Lite models are computational
-    candidates and are not represented as analytically validated qMSP assays.
+    coverage, strict input validation, model-generation provenance, and
+    explicit failure states are returned with every prediction. Sparse models
+    are computational candidates and are not represented as analytically
+    validated quantitative methylation-specific PCR assays.
 License: MIT + file LICENSE
 URL: https://github.com/hyu020/ClockWorld
 BugReports: https://github.com/hyu020/ClockWorld/issues
 Encoding: UTF-8
-RoxygenNote: 7.3.3
 Suggests: testthat (>= 3.0.0)
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0

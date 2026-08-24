@@ -1,6 +1,9 @@
 \name{clockworld_models}
 \alias{clockworld_models}
 \title{List bundled Clock.World models}
-\usage{clockworld_models()}
-\value{A data frame containing model identifiers, CpG counts, and assay status.}
-\description{Lists the frozen Parent V4 model and the three-to-twelve-CpG computational Lite candidates bundled with the package.}
+\usage{clockworld_models(generation = c("v5", "v4", "all"))}
+\arguments{
+  \item{generation}{One of \code{"v5"}, \code{"v4"}, or \code{"all"}.}
+}
+\value{A data frame containing model identifiers, generations, CpG counts, and assay status.}
+\description{Lists the frozen V5 models and, optionally, the archived V4 models bundled with the package.}
