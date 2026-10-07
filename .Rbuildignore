@@ -1,0 +1,10 @@
+^\.git$
+^\.github$
+^\.gitignore$
+^\.gitattributes$
+^\.Rbuildignore$
+^.*冲突文件.*$
+^data-raw$
+^docs$
+^README\.md$
+^validation$

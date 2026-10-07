@@ -1,22 +1,24 @@
 Package: ClockWorld
 Type: Package
-Title: Audited Scoring for Clock.World DNA Methylation Age Models
-Version: 0.4.0
-Authors@R: person("XZH", role = c("aut", "cre"), email = "noreply@users.noreply.github.com")
-Author: XZH [aut, cre]
-Maintainer: XZH <noreply@users.noreply.github.com>
-Description: Registry-driven scoring for frozen Clock.World V6, V5, and
-    archived V4 Parent and sparse Lite candidate models from CpG-by-sample beta
-    matrices. Structural and coefficient-weight coverage, strict input
-    validation, explicit opt-in training-median fallback, EPICv2 base-CpG
-    duplicate audits, artifact hashes, evidence tiers, and failure states are
-    returned with predictions. Sparse models are computational candidates and
-    are not represented as analytically validated quantitative
-    methylation-specific PCR assays.
+Title: GlobalClock DNA Methylation Age and Age Acceleration
+Version: 0.6.0
+Authors@R: person("Huichuan", "Yu", role = c("aut", "cre"),
+    email = "yuhch5@mail.sysu.edu.cn",
+    comment = c(ORCID = "0000-0001-8357-1615"))
+Description: Computes DNA methylation age with the frozen 160-CpG and
+    12-CpG GlobalClock models. Provides age differences, chronological-age
+    regression residuals, optional cell-adjusted residuals, reusable
+    reference regressions, sample-level probe coverage, and explicit
+    training-median imputation. Includes a small public whole-blood
+    example dataset and a complete worked example.
 License: MIT + file LICENSE
 URL: https://github.com/hyu020/ClockWorld
 BugReports: https://github.com/hyu020/ClockWorld/issues
 Encoding: UTF-8
-Suggests: testthat (>= 3.0.0)
+Depends: R (>= 4.2.0)
+Imports: stats, utils
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown
+VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0
+LazyData: true

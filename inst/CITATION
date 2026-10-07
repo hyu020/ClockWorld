@@ -1,0 +1,6 @@
+bibentry(bibtype = "Manual",
+  title = "ClockWorld: GlobalClock DNA Methylation Age and Age Acceleration",
+  author = person("Huichuan", "Yu"),
+  year = "2026",
+  note = "R package version 0.6.0",
+  url = "https://github.com/hyu020/ClockWorld")

@@ -1,0 +1,3 @@
+"model","n_cpg","intercept","input_scale","output_unit","source_model"
+"GC160","160","23.010994639244799","beta_0_1","years","GlobalClock GC160"
+"GC12","12","-7.5545874572065657","beta_0_1","years","GlobalClock GC12"

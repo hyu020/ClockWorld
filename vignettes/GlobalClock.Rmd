@@ -1,0 +1,177 @@
+---
+title: "GlobalClock: methylation age and age acceleration"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{GlobalClock: methylation age and age acceleration}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+ClockWorld includes GC160 and GC12. Both use beta values on the original 0–1
+scale and return ages in years. GC12 has its own equation and needs no further
+standardization.
+
+## Load the public example
+
+```{r load}
+library(ClockWorld)
+data(globalclock_example)
+d <- globalclock_example
+dim(d$beta)
+head(d$metadata)
+clockworld_models()
+age <- setNames(d$metadata$chronAge, d$metadata$sample_id)
+```
+
+The 42 healthy whole-blood samples are from
+[GSE141682](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE141682), ages
+18–62 years, 21 female and 21 male, measured on EPIC v1. The example contains
+only the 167 CpGs required by the two models. Beta values were derived from
+the public IDATs with minfi preprocessNoob and single-sample dye correction.
+They differ from the ChAMP/BMIQ values in the GEO sample tables.
+
+All 42 samples passed the retained sample-quality criteria and have complete
+values at the 167 model CpGs. None were excluded by prediction error. The data
+illustrate calculations and do not constitute a new clinical validation study.
+
+## Predict age and age acceleration
+
+```{r score}
+result <- score_globalclock(d$beta, chronAge = age)
+head(result[, c("sample_id", "model", "DNAmAge",
+                "chronAge", "DeltaAge", "ResidualEAA")])
+gc12 <- score_globalclock(d$beta, "GC12", chronAge = age)
+```
+
+Each row is one sample and one model. **DNAmAge** uses only beta values and
+frozen coefficients. **DeltaAge** subtracts actual age from DNAmAge.
+**ResidualEAA** removes the linear relationship with chronological age,
+separately for each model. Positive residuals denote higher methylation ages
+relative to the selected reference. These measures are in years, rather than
+a longitudinal change per year.
+
+When the entire cohort is its own reference, ResidualEAA averages approximately
+zero by construction. This does not establish absence of an age shift in the
+population. Cohorts fitted separately have different references.
+
+The example also supplies independently calculated expected values:
+
+```{r expected}
+stopifnot(max(abs(result$DNAmAge - d$expected$DNAmAge)) < 1e-8)
+stopifnot(max(abs(result$ResidualEAA - d$expected$ResidualEAA)) < 1e-8)
+```
+
+## Define and reuse a common reference
+
+A common reference is useful for comparing cases and controls or successive
+batches. Here an age-spanning subset demonstrates fitting.
+
+```{r reference}
+reference_ids <- d$metadata$sample_id[seq(1, nrow(d$metadata), by = 2)]
+fitted <- score_globalclock(d$beta, chronAge = age,
+                           reference_samples = reference_ids)
+reference <- attr(fitted, "eaa_reference")
+reference$GC160$measures$ResidualEAA$all$coefficients
+reference$GC160$measures$ResidualEAA$all$n
+
+one <- score_globalclock(d$beta[, 42, drop = FALSE],
+                        chronAge = age[42], reference = reference)
+one[, c("sample_id", "model", "DNAmAge", "ResidualEAA")]
+```
+
+The reference object stores each model's coefficients, sample IDs, sample count
+and residual degrees of freedom. It can be saved and applied without refitting:
+
+```{r save-reference}
+reference_file <- file.path(tempdir(), "GlobalClock_reference.rds")
+saveRDS(reference, reference_file)
+saved_reference <- readRDS(reference_file)
+reused <- score_globalclock(d$beta, chronAge = age, reference = saved_reference)
+```
+
+A fixed regression can be applied to an individual sample. Fitting a new
+ResidualEAA reference needs at least three complete reference samples with age
+variation and positive residual degrees of freedom. Select reference samples
+whose age range covers the intended comparisons. Do not fit cases and controls
+separately if the goal is to estimate their mean difference.
+
+The optional `group` argument fits separate regressions by a supplied tissue
+or cohort label. Groups require their own adequate reference samples.
+
+## Review coverage and handle missing values
+
+```{r coverage}
+head(clockworld_probe_coverage(d$beta))
+```
+
+Strict scoring requires every CpG for each sample and model. Explicit
+training-median imputation requires at least 80% of CpGs and 90% of absolute
+coefficient weight observed. Only the original training medians are used.
+
+The following deliberately removes a low-weight GC12 value in a copy of the
+example matrix. It demonstrates software behavior without modifying the data.
+
+```{r missing}
+w <- read.csv(system.file("extdata", "GC12_coefficients.csv", package = "ClockWorld"))
+x <- d$beta
+x[w$cpg[which.min(abs(w$coefficient))], 1] <- NA
+strict <- score_globalclock(x, "GC12", chronAge = age)
+imputed <- score_globalclock(x, "GC12", chronAge = age,
+                            missing_policy = "training_median")
+head(imputed[, c("sample_id", "DNAmAge", "status",
+                "observed_cpg_fraction", "observed_abs_weight_fraction",
+                "imputed_cpg_n")])
+```
+
+A high-weight missing CpG can prevent imputation even when CpG-count coverage
+is high. Strict and imputed results record their methods and use separate EAA
+references. Missingness in one model does not stop the other model.
+
+## Calculate acceleration from existing predictions
+
+```{r existing}
+gc160 <- result[result$model == "GC160", ]
+clock_age <- setNames(gc160$DNAmAge, gc160$sample_id)
+acceleration <- compute_eaa(clock_age, age, clock_id = "GC160")
+head(acceleration)
+```
+
+IEAA additionally adjusts for supplied cell proportions. This example has no
+cell-proportion measurements. To use your own sample-by-cell-type matrix:
+
+```{r optional-ieaa, eval=FALSE}
+ieaa <- compute_eaa(clock_age, age, cellCounts = cellCounts,
+                   method = c("DeltaAge", "ResidualEAA", "IEAA"),
+                   clock_id = "GC160")
+```
+
+Cell proportions must lie in 0–1 and have sample row names. Redundant or constant
+cell columns are omitted; a reference cell type is omitted when proportions
+sum to one. IEAA requires more than two residual degrees of freedom. The package
+does not deconvolve cells or define a GC160/GC12 EEAA composite.
+
+Missing ages, insufficient reference samples or missing cell proportions
+affect only the corresponding acceleration. Methylation ages and other
+computable measures remain available.
+
+## Export results and use the CSV example
+
+```{r export}
+output_file <- file.path(tempdir(), "GlobalClock_results.csv")
+write.csv(result, output_file, row.names = FALSE)
+beta_csv <- read.csv(system.file("extdata", "example_beta.csv", package = "ClockWorld"),
+                     row.names = 1, check.names = FALSE)
+metadata_csv <- read.csv(system.file("extdata", "example_metadata.csv", package = "ClockWorld"))
+stopifnot(max(abs(as.matrix(beta_csv) - d$beta)) < 1e-12)
+```
+
+Replace the temporary output path with your own location for persistent results.
+See `?compute_eaa` and `?score_globalclock` for parameters and returned values.
+Version 0.6.0 contains only GC160 and GC12. Older parent/lite models and their
+interfaces can be reproduced through older Git tags. Ct-to-beta conversion,
+qPCR/qMSP validation, and clinical diagnosis are outside these array-beta
+calculations.

@@ -1,0 +1,384 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc 3.11" />
+  <title>ClockWorld User Guide</title>
+  <style type="text/css">
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<div id="header">
+<h1 class="title">ClockWorld User Guide</h1>
+</div>
+<p><strong>ClockWorld 0.6.0 用户指南</strong></p>
+<p>ClockWorld 提供 GC160 和 GC12 两个 GlobalClock
+甲基化年龄模型，并计算甲基化年龄与实际年龄的差值、年龄回归残差，以及可选的细胞组成调整残差。所有年龄和加速度结果均以年为单位。</p>
+<p><strong>安装和加载</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;remotes&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;hyu020/ClockWorld&quot;</span>, <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(ClockWorld)</span></code></pre></div>
+<p>如需固定使用本版本，在安装时增加
+<code>ref = "v0.6.0"</code>。年龄预测只依赖 R 自带的
+stats、utils；构建包内教程另需 knitr、rmarkdown 和 Pandoc。安装后可用
+<code>vignette("GlobalClock", package = "ClockWorld")</code>
+打开完整教程。</p>
+<p><strong>模型和输入</strong></p>
+<p>GC160 使用 160 个 CpG，GC12 使用 12 个 CpG。两者共用 5
+个位点，因此同时计算只需 167 个不同 CpG。GC12 有独立的系数和截距，输入
+beta 后直接计算，不需要再次标准化。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">clockworld_models</span>()</span></code></pre></div>
+<p>输入必须是数值型 CpG × 样本矩阵：行名为 CpG
+编号，列名为唯一的样本编号，beta 在 0–1 范围内，缺失值写作
+NA。包不会猜测矩阵方向。带样本名的年龄向量会按编号匹配；未命名向量必须与矩阵列顺序一致。重复样本名、重复
+CpG、无法匹配的年龄或超出范围的 beta 会提示错误。</p>
+<p><strong>加载小型示例</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">data</span>(globalclock_example)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>d <span class="ot">&lt;-</span> globalclock_example</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">dim</span>(d<span class="sc">$</span>beta)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="fu">head</span>(d<span class="sc">$</span>metadata)</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>age <span class="ot">&lt;-</span> <span class="fu">setNames</span>(d<span class="sc">$</span>metadata<span class="sc">$</span>chronAge, d<span class="sc">$</span>metadata<span class="sc">$</span>sample_id)</span></code></pre></div>
+<p>该对象包含 167 × 42 的 beta
+矩阵、样本信息和两个模型的预期结果。数据来自 <a
+href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE141682">GSE141682</a>
+的42名健康汉族个体，年龄18–62岁，男女各21名，检测平台为 EPIC
+v1。本示例使用公开 IDAT 经 minfi preprocessNoob 单样本染料校正获得的
+beta，与 GEO 样本表发布的 ChAMP/BMIQ beta 处理方式不同。</p>
+<p>所有42份样本均通过既有样本质量筛选，具有年龄和167个位点的有效
+beta；没有按预测误差筛选样本，也没有添加人为缺失值。它用于演示使用方法，不能单独作为新的临床验证证据。</p>
+<p><code>d$expected</code> 保存年龄、DeltaAge 和全队列 ResidualEAA
+的预期数值，便于核对。CSV 版本可从安装目录读取：</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>beta_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;example_beta.csv&quot;</span>, <span class="at">package =</span> <span class="st">&quot;ClockWorld&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>meta_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;example_metadata.csv&quot;</span>, <span class="at">package =</span> <span class="st">&quot;ClockWorld&quot;</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>beta_csv <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(beta_file, <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>metadata_csv <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(meta_file)</span></code></pre></div>
+<p><strong>计算甲基化年龄和加速度</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">score_globalclock</span>(d<span class="sc">$</span>beta, <span class="at">chronAge =</span> age)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">head</span>(result[, <span class="fu">c</span>(<span class="st">&quot;sample_id&quot;</span>, <span class="st">&quot;model&quot;</span>, <span class="st">&quot;DNAmAge&quot;</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>                <span class="st">&quot;chronAge&quot;</span>, <span class="st">&quot;DeltaAge&quot;</span>, <span class="st">&quot;ResidualEAA&quot;</span>)])</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>gc160 <span class="ot">&lt;-</span> <span class="fu">score_globalclock</span>(d<span class="sc">$</span>beta, <span class="at">model =</span> <span class="st">&quot;GC160&quot;</span>, <span class="at">chronAge =</span> age)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>gc12 <span class="ot">&lt;-</span> <span class="fu">score_globalclock</span>(d<span class="sc">$</span>beta, <span class="at">model =</span> <span class="st">&quot;GC12&quot;</span>, <span class="at">chronAge =</span> age)</span></code></pre></div>
+<p>DNAmAge 是模型截距加上各位点 beta
+与系数乘积之和。实际年龄不参与年龄预测；只有计算加速度时才需要提供实际年龄。</p>
+<p>DeltaAge = DNAmAge −
+实际年龄，表示直接年龄差值。单个样本也能计算。</p>
+<p>ResidualEAA 是 DNAmAge
+对实际年龄进行带截距线性回归后的残差，表示相对于指定年龄参照的偏离。两个模型分别拟合。正值表示该样本的甲基化年龄相对于参照偏高，负值表示偏低。队列自身拟合得到的残差平均接近零是回归性质，不能解释为全队列都没有年龄加速。这里的“加速度”以年为单位，不是每年增加多少岁的纵向变化速率。</p>
+<p>输出每行对应一个样本和一个模型。主要列为
+DNAmAge、chronAge、DeltaAge、ResidualEAA，以及位点覆盖、绝对系数权重覆盖、缺失数量、补值数量和计算状态。IEAA
+未请求时为 NA，状态为 not_requested。</p>
+<p><strong>指定共同参考并用于新样本</strong></p>
+<p>病例与对照比较时，可用同一组对照样本建立参照；连续批次也可复用同一回归式。下面用示例中覆盖不同年龄的一半样本演示：</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>reference_ids <span class="ot">&lt;-</span> d<span class="sc">$</span>metadata<span class="sc">$</span>sample_id[<span class="fu">seq</span>(<span class="dv">1</span>, <span class="fu">nrow</span>(d<span class="sc">$</span>metadata), <span class="at">by =</span> <span class="dv">2</span>)]</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>reference_result <span class="ot">&lt;-</span> <span class="fu">score_globalclock</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  d<span class="sc">$</span>beta, <span class="at">chronAge =</span> age, <span class="at">reference_samples =</span> reference_ids)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>reference <span class="ot">&lt;-</span> <span class="fu">attr</span>(reference_result, <span class="st">&quot;eaa_reference&quot;</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>one_sample <span class="ot">&lt;-</span> <span class="fu">score_globalclock</span>(</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  d<span class="sc">$</span>beta[, <span class="dv">42</span>, <span class="at">drop =</span> <span class="cn">FALSE</span>], <span class="at">chronAge =</span> age[<span class="dv">42</span>], <span class="at">reference =</span> reference)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>one_sample[, <span class="fu">c</span>(<span class="st">&quot;model&quot;</span>, <span class="st">&quot;DNAmAge&quot;</span>, <span class="st">&quot;ResidualEAA&quot;</span>)]</span></code></pre></div>
+<p>参考对象记录每个模型的系数、参考样本编号、样本数和残差自由度。下例将其存入临时目录，再重新读入应用；正式研究可改为自己的保存位置：</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>reference_file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;GlobalClock_reference.rds&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">saveRDS</span>(reference, reference_file)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>saved_reference <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(reference_file)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>reused_result <span class="ot">&lt;-</span> <span class="fu">score_globalclock</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  d<span class="sc">$</span>beta, <span class="at">chronAge =</span> age, <span class="at">reference =</span> saved_reference)</span></code></pre></div>
+<p>已有回归式可以用于一个新样本。新拟合的 ResidualEAA
+至少需要三个年龄完整、预测有效且年龄有变异的参考样本。实际研究应让参考样本充分覆盖待分析的年龄范围。</p>
+<p>若不同组织或队列确实需要不同参照，可提供按样本编号命名的 group
+向量。同一参照可以比较病例与对照；把病例与对照各自拟合并中心化，会掩盖组间平均差异。不同队列独立拟合的残差也具有不同参照，跨队列比较前应统一计算方法。</p>
+<p><strong>缺失位点与补值</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>coverage <span class="ot">&lt;-</span> <span class="fu">clockworld_probe_coverage</span>(d<span class="sc">$</span>beta)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">head</span>(coverage)</span></code></pre></div>
+<p>默认 strict
+要求本模型的必要位点全部有效。一个模型不能计算时，另一个仍按自身位点计算。训练中位数补值需要明确指定：</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>imputed_result <span class="ot">&lt;-</span> <span class="fu">score_globalclock</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  d<span class="sc">$</span>beta, <span class="at">chronAge =</span> age, <span class="at">missing_policy =</span> <span class="st">&quot;training_median&quot;</span>)</span></code></pre></div>
+<p>补值要求有效位点比例至少80%，观测到的绝对系数权重比例至少90%。补值采用随模型保存的训练中位数，不从待测样本估计。GC12
+缺失一个高权重位点时，即使位点数覆盖较高，也可能达不到权重覆盖要求。</p>
+<p>下面仅为演示，在内存副本中设置一个 GC12
+低权重位点缺失；原示例保持完整：</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;GC12_coefficients.csv&quot;</span>, <span class="at">package =</span> <span class="st">&quot;ClockWorld&quot;</span>))</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>demo_beta <span class="ot">&lt;-</span> d<span class="sc">$</span>beta</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>probe <span class="ot">&lt;-</span> w<span class="sc">$</span>cpg[<span class="fu">which.min</span>(<span class="fu">abs</span>(w<span class="sc">$</span>coefficient))]</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>demo_beta[probe, <span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>strict_result <span class="ot">&lt;-</span> <span class="fu">score_globalclock</span>(demo_beta, <span class="st">&quot;GC12&quot;</span>, <span class="at">chronAge =</span> age)</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>median_result <span class="ot">&lt;-</span> <span class="fu">score_globalclock</span>(</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>  demo_beta, <span class="st">&quot;GC12&quot;</span>, <span class="at">chronAge =</span> age, <span class="at">missing_policy =</span> <span class="st">&quot;training_median&quot;</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="fu">head</span>(median_result[, <span class="fu">c</span>(<span class="st">&quot;sample_id&quot;</span>, <span class="st">&quot;DNAmAge&quot;</span>, <span class="st">&quot;status&quot;</span>, <span class="st">&quot;imputed_cpg_n&quot;</span>)])</span></code></pre></div>
+<p>status 为 complete 表示完整位点评分，training_median_imputed
+表示补值后评分，missing_required_cpg 或 insufficient_coverage
+表示对应方法不能计算。strict
+与补值结果必须保留方法标识，并分别建立年龄加速度参照；包会拒绝把一种方法的已声明参照用于另一种方法。</p>
+<p><strong>已有预测结果的加速度和可选 IEAA</strong></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>gc160_age <span class="ot">&lt;-</span> <span class="fu">setNames</span>(gc160<span class="sc">$</span>DNAmAge, gc160<span class="sc">$</span>sample_id)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>acceleration <span class="ot">&lt;-</span> <span class="fu">compute_eaa</span>(gc160_age, age, <span class="at">clock_id =</span> <span class="st">&quot;GC160&quot;</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">head</span>(acceleration)</span></code></pre></div>
+<p>如果已有独立获得的细胞比例，可请求 IEAA。cellCounts 应为样本 ×
+细胞类型的数值矩阵，行名与样本编号一致，比例在0–1范围内。IEAA
+使用实际年龄和细胞比例调整后的残差；比例总和为1时省去一个参考细胞类型，并去除常量或冗余列。拟合需要超过两个残差自由度。</p>
+<p>示例不提供细胞比例，因此下面是自有数据的调用形式，需先准备
+cellCounts：</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="co"># 使用自己的细胞比例矩阵</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="co"># ieaa &lt;- compute_eaa(gc160_age, age, cellCounts = cellCounts,</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#                     method = c(&quot;DeltaAge&quot;, &quot;ResidualEAA&quot;, &quot;IEAA&quot;),</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#                     clock_id = &quot;GC160&quot;)</span></span></code></pre></div>
+<p>包不估计细胞比例。没有细胞比例时，IEAA 返回 NA
+并说明原因，年龄差值和常规残差仍可计算。GC160、GC12 目前没有规定的 EEAA
+复合指标，本版不提供 EEAA。</p>
+<p><strong>导出、常见问题与旧版本迁移</strong></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>output_file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;GlobalClock_results.csv&quot;</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">write.csv</span>(result, output_file, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>output_file</span></code></pre></div>
+<p>正式保存时将 output_file 改为自己的路径。</p>
+<ul>
+<li>没有实际年龄：可以计算 DNAmAge，加速度为 NA。</li>
+<li>年龄缺失：只影响该样本的加速度。</li>
+<li>样本少或年龄相同：仍提供年龄和有效
+DeltaAge，不能新拟合常规残差。</li>
+<li>全 NA 或覆盖不足：仅相应样本及模型的预测为 NA。</li>
+<li>负值或极端预测：不自动截断，应结合样本和模型的适用范围解释。</li>
+<li>只有 Ct 或 PCR 结果：本包输入为 beta，不包含 Ct
+转换或未经验证的实验校准。</li>
+</ul>
+<p>0.6.0 只包含 GC160 和 GC12。<code>score_clockworld()</code> 与
+<code>score_globalclock()</code> 调用同一实现。旧版
+parent/lite、k、generation
+等选择方式不能直接换算到新模型；复现旧结果请安装对应历史标签，不要只替换名称后将数值视为同一模型。</p>
+<p>软件引用可通过 <code>citation("ClockWorld")</code>
+查看。原始数据请同时注明 GSE141682 和所用 noob
+预处理。本包提供冻结模型的数组 beta 计算，不宣称 qPCR/qMSP
+实验验证或临床诊断能力。</p>
+</body>
+</html>

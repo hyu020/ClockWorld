@@ -1,97 +1,127 @@
-# ClockWorld 0.4.0
+# ClockWorld 0.6.0
 
-ClockWorld provides registry-driven scoring for frozen Clock.World models. The
-default `generation = "production"` follows a prespecified input-availability
-order: V6 `ea_full`, then `ea_public`, then `core`. It never uses external
-performance to select a default. An installation without any materialized V6
-artifact falls back to V5 only for compatibility, and archived V4/V5 models
-remain explicitly available for exact reproducibility.
+ClockWorld provides **GC160** and **GC12**, the two frozen GlobalClock DNA
+methylation age models, together with age acceleration calculations in R.
+
+| Model | CpGs | Input | Output |
+|---|---:|---|---|
+| GC160 | 160 | Beta values from 0 to 1 | Age in years |
+| GC12 | 12 | Beta values from 0 to 1 | Age in years |
+
+GC12 has its own coefficients and intercept. It is not a subset of the GC160
+equation. The models share five CpGs and require 167 distinct CpGs in total.
 
 ## Installation
 
 ```r
-# install.packages("remotes")
-remotes::install_github("hyu020/ClockWorld")
+install.packages("remotes")
+remotes::install_github("hyu020/ClockWorld", build_vignettes = TRUE)
+library(ClockWorld)
 ```
 
-## Discover and score models
+For the exact release, use `ref = "v0.6.0"`. Prediction uses base R packages;
+building the vignette additionally needs knitr, rmarkdown and Pandoc.
+
+## A complete example
+
+The package includes 42 public whole-blood samples and the 167 model CpGs.
+No additional data download is required.
 
 ```r
 library(ClockWorld)
+data(globalclock_example)
+d <- globalclock_example
+age <- setNames(d$metadata$chronAge, d$metadata$sample_id)
 
-# Lists only artifacts actually bundled in this installation.
-clockworld_models("all")
+result <- score_globalclock(d$beta, chronAge = age)
+head(result[, c("sample_id", "model", "DNAmAge",
+                "chronAge", "DeltaAge", "ResidualEAA")])
+clockworld_models()
 
-# Production strict scoring. When the V6 public-data artifact is bundled this
-# resolves to variant = "ea_public"; otherwise it uses the highest available
-# frozen variant. The provenance records the resolution rule.
-fit <- score_clockworld(beta_matrix, model = "parent")
-fit$predicted_age
-fit$qc
-fit$provenance$coefficient_sha256
-fit$provenance$production_selection_reason
+# One model
+gc12 <- score_globalclock(d$beta, model = "GC12", chronAge = age)
 
-# V6 selection after frozen artifacts have been bundled.
-v6 <- score_clockworld(
-  beta_matrix,
-  model = "parent",
-  generation = "v6",
-  variant = "ea_public"
-)
-
-# Reproduce an archived V4 sparse score.
-old <- score_clockworld(
-  beta_matrix,
-  model = "lite",
-  k = 11,
-  generation = "v4"
-)
+# Export the sample-by-model results
+write.csv(result, "GlobalClock_results.csv", row.names = FALSE)
 ```
 
-## Missing probes: explicit policies only
+`beta` must be a numeric **CpG-by-sample** matrix with unique row and column
+names. Named age vectors are matched by sample ID. Without chronological ages,
+the models still return methylation ages.
 
-`missing_policy = "strict"` is the default. It requires every model CpG to be
-finite for a sample and never imputes.
+- **DeltaAge** is methylation age minus chronological age.
+- **ResidualEAA** is the residual from methylation age regressed on
+  chronological age, separately for each clock.
+- **IEAA** optionally adds supplied cell proportions to that regression.
+  Cell deconvolution is not performed by this package.
 
-`missing_policy = "training_median_fallback"` is opt-in. It works only for a
-registry artifact that contains frozen training medians and declares fallback
-availability. A sample must retain both:
+All measures are in years. A positive residual indicates an older methylation
+age relative to the specified age reference; it is not a longitudinal rate.
+Whole-cohort residuals have a mean near zero by construction.
 
-- at least 80% of required CpGs; and
-- at least 90% of total absolute coefficient weight.
+## A fixed reference for comparisons
 
-An actual fallback score is distinctly named
-`OK_TRAINING_MEDIAN_FALLBACK_EVIDENCE_C`, reports the imputed CpG count, and is
-always downgraded to effective evidence tier C. Below-threshold or unavailable
-fallbacks return an explicit unavailable prediction; they do not terminate
-scoring of other samples.
+Use a shared reference for case-control comparisons or successive batches.
+The following selects an age-spanning subset of the example to demonstrate
+reference fitting, then applies the same regressions to one sample.
 
 ```r
-fallback <- score_clockworld(
-  beta_matrix,
-  generation = "v6",
-  variant = "core",
-  missing_policy = "training_median_fallback"
-)
-fallback$qc[, c("cpg_fraction", "weight_coverage", "scoring_mode",
-                "effective_evidence_tier", "status")]
+reference_ids <- d$metadata$sample_id[seq(1, nrow(d$metadata), by = 2)]
+reference_result <- score_globalclock(
+  d$beta, chronAge = age, reference_samples = reference_ids)
+reference <- attr(reference_result, "eaa_reference")
+
+one_sample <- score_globalclock(
+  d$beta[, 42, drop = FALSE], chronAge = age[42], reference = reference)
+saveRDS(reference, "GlobalClock_EAA_reference.rds")
 ```
 
-## EPICv2 base-CpG duplicate handling
+A fixed regression can score a single sample; fitting a new ResidualEAA reference
+needs at least three complete samples with chronological-age variation.
+`group` optionally fits separate references by tissue or cohort. Do not center
+case and control groups separately when estimating their difference.
 
-EPICv2 suffixes are mapped to base `cg` identifiers. If this creates duplicate
-base-CpG rows, the default is an error. Median collapse must be requested
-explicitly and is returned as `duplicate_audit`:
+## Missing CpGs
+
+The default `missing_policy = "strict"` requires all CpGs for each sample and
+model. Missingness in one model does not disable the other model.
 
 ```r
-fit <- score_clockworld(
-  epicv2_beta,
-  duplicate_policy = "collapse_median"
-)
-fit$duplicate_audit
+coverage <- clockworld_probe_coverage(d$beta)
+imputed_result <- score_globalclock(
+  d$beta, chronAge = age, missing_policy = "training_median")
 ```
 
-Inputs must be numeric CpG-by-sample beta matrices; finite values must lie in
-`[0, 1]`. The Lite models are computational distillation candidates. The
-package does not claim qMSP primer validation, analytical performance, clinical
-validity, or clinical utility.
+Training-median imputation is explicit: it uses only frozen model medians and
+requires at least 80% valid CpGs and 90% of absolute coefficient weight observed.
+Results record the scoring method, missingness and number of imputed CpGs.
+Strict and imputed scores use separate EAA references.
+
+## Example data and documentation
+
+The example comes from [GSE141682](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE141682):
+42 healthy Han Chinese adults, 18–62 years, measured on EPIC v1.
+The supplied beta values were computed from the public IDATs with minfi
+`preprocessNoob(dyeMethod = "single")`; they differ from the ChAMP/BMIQ
+values posted in GEO sample tables. No prediction-error filtering was used.
+CSV copies are available through
+`system.file("extdata", "example_beta.csv", package = "ClockWorld")`.
+
+- [中文用户指南](docs/User_Guide_zh.md)
+- Installed Chinese guide: `system.file("guide", "User_Guide_zh.html", package = "ClockWorld")`
+- [Worked example source](vignettes/GlobalClock.Rmd)
+- `vignette("GlobalClock", package = "ClockWorld")` after installation with vignettes
+- `?score_globalclock`, `?compute_eaa`, `?globalclock_example`
+- [Changes and migration](NEWS.md)
+
+## Migration and use
+
+Version 0.6.0 contains only GC160 and GC12. `score_clockworld()` calls the same
+implementation as `score_globalclock()`. Old parent/lite selectors, generation
+arguments and other historical models are available through their older Git
+tags; they are not silently mapped onto a new model.
+
+The included example supports learning and reproducibility of the calculations.
+The models use frozen array-beta equations. qPCR/Ct conversion, clinical
+diagnosis, and a GC160/GC12-specific EEAA composite are not implemented.
+See `citation("ClockWorld")` for the software citation.

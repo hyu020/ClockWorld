@@ -1,2 +1,0 @@
-"model","development_n","development_cohorts","candidate_features","nonzero_cpg","alpha","lambda_fraction","lambda","selection_macro_loco_mae","validation_target"
-"Clock.World Parent V4",5234,6,1529,346,0.5,0.0114504756993828,0.238674400514268,4.80150199181966,"A4 nested LOCO pipeline; final coefficients fitted on all development data"
