@@ -6,11 +6,13 @@ ClockWorld 提供 GC160 和 GC12 两个 GlobalClock 甲基化年龄模型，并�
 
 ```r
 install.packages("remotes")
-remotes::install_github("hyu020/ClockWorld", build_vignettes = TRUE)
+remotes::install_github("hyu020/ClockWorld")
 library(ClockWorld)
 ```
 
-如需固定使用本版本，在安装时增加 `ref = "v0.6.0"`。年龄预测只依赖 R 自带的 stats、utils；构建包内教程另需 knitr、rmarkdown 和 Pandoc。安装后可用 `vignette("GlobalClock", package = "ClockWorld")` 打开完整教程。
+如需固定使用本版本，在安装时增加 `ref = "v0.6.0"`。若仓库访问需要身份验证，请通过 GITHUB_PAT 提供自己的 GitHub 访问令牌。年龄预测只依赖 R 自带的 stats、utils。
+
+版本发布的源码 tar.gz 已附带编译后的英文教程，安装后可用 `vignette("GlobalClock", package = "ClockWorld")` 打开。从 GitHub 源代码安装时若也要构建教程，请先安装 knitr、rmarkdown 并准备 Pandoc，再在安装命令中增加 `build_vignettes = TRUE`。中文指南的 HTML 版本始终随包提供，可用 `system.file("guide", "User_Guide_zh.html", package = "ClockWorld")` 找到。
 
 **模型和输入**
 

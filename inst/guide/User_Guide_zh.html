@@ -1,5 +1,5 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta http-equiv="Content-Style-Type" content="text/css" />
@@ -247,13 +247,19 @@
 甲基化年龄模型，并计算甲基化年龄与实际年龄的差值、年龄回归残差，以及可选的细胞组成调整残差。所有年龄和加速度结果均以年为单位。</p>
 <p><strong>安装和加载</strong></p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;remotes&quot;</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;hyu020/ClockWorld&quot;</span>, <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;hyu020/ClockWorld&quot;</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(ClockWorld)</span></code></pre></div>
 <p>如需固定使用本版本，在安装时增加
-<code>ref = "v0.6.0"</code>。年龄预测只依赖 R 自带的
-stats、utils；构建包内教程另需 knitr、rmarkdown 和 Pandoc。安装后可用
-<code>vignette("GlobalClock", package = "ClockWorld")</code>
-打开完整教程。</p>
+<code>ref = "v0.6.0"</code>。若仓库访问需要身份验证，请通过 GITHUB_PAT
+提供自己的 GitHub 访问令牌。年龄预测只依赖 R 自带的 stats、utils。</p>
+<p>版本发布的源码 tar.gz 已附带编译后的英文教程，安装后可用
+<code>vignette("GlobalClock", package = "ClockWorld")</code> 打开。从
+GitHub 源代码安装时若也要构建教程，请先安装 knitr、rmarkdown 并准备
+Pandoc，再在安装命令中增加
+<code>build_vignettes = TRUE</code>。中文指南的 HTML
+版本始终随包提供，可用
+<code>system.file("guide", "User_Guide_zh.html", package = "ClockWorld")</code>
+找到。</p>
 <p><strong>模型和输入</strong></p>
 <p>GC160 使用 160 个 CpG，GC12 使用 12 个 CpG。两者共用 5
 个位点，因此同时计算只需 167 个不同 CpG。GC12 有独立的系数和截距，输入

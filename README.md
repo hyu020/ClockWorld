@@ -15,12 +15,15 @@ equation. The models share five CpGs and require 167 distinct CpGs in total.
 
 ```r
 install.packages("remotes")
-remotes::install_github("hyu020/ClockWorld", build_vignettes = TRUE)
+remotes::install_github("hyu020/ClockWorld")
 library(ClockWorld)
 ```
 
-For the exact release, use `ref = "v0.6.0"`. Prediction uses base R packages;
-building the vignette additionally needs knitr, rmarkdown and Pandoc.
+For the exact release, use `ref = "v0.6.0"`. If authenticated repository access
+is required, make your GitHub token available through `GITHUB_PAT`.
+Prediction uses base R packages. The release source tarball includes a compiled
+vignette. To build it from GitHub source, install knitr and rmarkdown, ensure
+Pandoc is available, and add `build_vignettes = TRUE` to the installation call.
 
 ## A complete example
 
